@@ -1,0 +1,16 @@
+# Test workflow for the runner polling proof of concept. Add to the default branch of the test repo.
+name: POC poll
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  hello:
+    runs-on: codebuild-poc-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "repo $GITHUB_REPOSITORY run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          id -u
+          uname -m
+          which pwsh jq aws dotnet || true
+          aws sts get-caller-identity --query Arn --output text
